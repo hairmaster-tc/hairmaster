@@ -1,0 +1,153 @@
+:root {
+    --glass-bg: rgba(14, 14, 14, 0.82);
+    --brand: #f0c674;
+    --bg-image: url(./assets/images/bgr.jpg)
+        /* subtle gold accent */
+}
+
+body,
+html {
+    height: 100%;
+}
+
+/* Fullscreen hero background */
+.hero-bg {
+    min-height: 100vh;
+    background-image: url(/assets/images/bgr.jpg);
+    /* fallback */
+    background-size: contain;
+    background-position: center;
+    /* background-repeat: no-repeat; */
+    position: relative;
+    isolation: isolate;
+}
+
+.hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .45), rgba(0, 0, 0, .65));
+    z-index: -1;
+}
+
+/* Glass card */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 1.25rem;
+    color: #fff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+}
+
+.brand-mark {
+    width: 200px;
+    height: 200px;
+    border-radius: 100vmax;
+    background: #111;
+    border: 2px solid rgba(255, 255, 255, .2);
+    display: grid;
+    place-items: center;
+    margin-inline: auto;
+}
+
+.brand-mark img {
+    width: 180px;
+    border-radius: 100%;
+}
+
+.brand-name {
+    letter-spacing: .06em;
+}
+
+.btn-linkbio {
+    border-radius: 999px;
+    padding: .65rem 1rem;
+    border-width: 1px;
+    text-align: left;
+}
+
+.btn-linkbio i {
+    font-size: 1.15rem;
+}
+
+.btn-linkbio img {
+    filter: brightness(0) invert(1);
+}
+
+.btn-outline-light:hover {
+    color: #111;
+}
+
+.btn-outline-light:hover img {
+    filter: unset;
+}
+
+input::placeholder {
+    color: #ddd !important;
+    font-size: 14px;
+}
+
+.accent {
+    color: var(--brand);
+}
+
+.form-control,
+.btn {
+    border-radius: .8rem;
+}
+
+.footer-note {
+    opacity: .75;
+    font-size: .85rem;
+}
+
+/* Small max width for the card */
+.card-max {
+    max-width: 480px;
+}
+
+/* Utility for subtle divider lines */
+.soft-divider {
+    border-top: 1px dashed rgba(255, 255, 255, .15);
+}
+
+.boot-sale {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: linear-gradient(135deg, #ff3c3c 0%, #d4145a 100%);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    animation: fadeInUp 0.5s ease;
+    z-index: 9999;
+    display: none;
+}
+
+#submitBtn {height: 38px;}
+#submitBtn:not(.disable) .btn-icon {display: none;}
+#submitBtn.disable .btn-text {display: none;}
+#submitBtn.disable .btn-icon {display: block;}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Make buttons look consistent on mobile */
+@media (max-width: 390px) {
+    .btn-linkbio span {
+        font-size: .95rem;
+    }
+}
